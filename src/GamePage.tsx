@@ -29,7 +29,6 @@ export const GamePageComponent = () => {
   const setGamePage = useApplicationStore((state) => state.setGamePage);
 
   const handleShowResultsClick = () => {
-    // TODO: Update the QuestionResults with the current question set results before navigating to the results page
     const selectedOptions =
       GamePageLogic.getSelectedAnswersFromQuestionsOptions(
         selectedOptionsIndicies,
