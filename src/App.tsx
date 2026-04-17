@@ -15,6 +15,7 @@ export const App = () => {
   };
 
   const handleStartGame = () => {
+    console.log("Starting game with question sets:", gameQuestionSets);
     setGamePage(GamePage.Game);
   };
 
@@ -22,10 +23,12 @@ export const App = () => {
     <main className="container">
       <h1>Question Time!</h1>
       <p>Click the button to import a csv to get started</p>
-      <button onClick={handleCsvImport}>Import CSV</button>
-      <button disabled={totalQuestions === 0} onClick={handleStartGame}>
-        Start Game
-      </button>
+      <div className="buttonGroup">
+        <button onClick={handleCsvImport}>Import CSV</button>
+        <button disabled={totalQuestions === 0} onClick={handleStartGame}>
+          Start Game
+        </button>
+      </div>
     </main>
   );
 };
