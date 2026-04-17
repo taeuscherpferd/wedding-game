@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { App } from "./App";
-import { GamePage } from "./GamePage";
+import { GamePageComponent } from "./GamePage";
 import { ResultsPage } from "./ResultsPage";
 import { RouterSync } from "./RouterSync";
 
@@ -10,7 +10,7 @@ export const AppRouter = () => {
       <RouterSync />
       <Routes>
         <Route path="/" element={<App />} />
-        <Route path="/game" element={<GamePage />} />
+        <Route path="/game" element={<GamePageComponent />} />
         <Route
           path="/question-results"
           element={<ResultsPage title="Question Results" />}
