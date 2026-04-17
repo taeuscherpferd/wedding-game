@@ -10,5 +10,6 @@ export interface GameQuestionSet {
 export enum GamePage {
   Start,
   Game,
-  Results
+  QuestionResults,
+  GameResults
 }

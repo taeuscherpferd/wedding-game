@@ -3,15 +3,15 @@ import { AppLogic } from "./App.logic";
 import { GamePage } from "./GameTypes";
 import { useApplicationStore } from "./useApplicationStore";
 
-function App() {
+export const App = () => {
   const gameQuestionSets = useApplicationStore((state) => state.questionSets);
   const setGamePage = useApplicationStore((state) => state.setGamePage);
   const setQuestionSets = useApplicationStore((state) => state.setQuestionSets);
   const totalQuestions = Object.keys(gameQuestionSets).length;
 
   const handleCsvImport = async () => {
-    const gameQuestionSets = await AppLogic.handleCsvImport();
-    setQuestionSets(gameQuestionSets);
+    const importedQuestionSets = await AppLogic.handleCsvImport();
+    setQuestionSets(importedQuestionSets);
   };
 
   const handleStartGame = () => {
@@ -21,7 +21,6 @@ function App() {
   return (
     <main className="container">
       <h1>Question Time!</h1>
-
       <p>Click the button to import a csv to get started</p>
       <button onClick={handleCsvImport}>Import CSV</button>
       <button disabled={totalQuestions === 0} onClick={handleStartGame}>
@@ -29,6 +28,4 @@ function App() {
       </button>
     </main>
   );
-}
-
-export default App;
+};
