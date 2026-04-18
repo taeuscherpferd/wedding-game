@@ -34,8 +34,7 @@ export const QuestionResultsPage = () => {
   return (
     <main className="container">
       <h1>{title}</h1>
-      <p>Last Round Score: {lastRoundScore}</p>
-
+      <h2>Last Round Score: {lastRoundScore}</h2>
       <button onClick={handleContinueClick} className="continueButton">
         Continue
       </button>

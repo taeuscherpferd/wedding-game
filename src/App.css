@@ -118,6 +118,16 @@ button {
   margin-right: 5px;
 }
 
+.endTitle {
+  font-size: 3.0rem;
+  margin-bottom: 5.5rem;
+}
+.endSubTitle {
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;

@@ -26,8 +26,8 @@ export const GameResultsPage = ({ title }: GameResultsPageProps) => {
 
   return (
     <main className="container">
-      <h1>{title}</h1>
-      <p>{`Final Score: ${score} / ${totalQuestions.length * 2}`}</p>
+      <h1 className="endTitle">{title}</h1>
+      <h2 className="endSubTitle">{`Final Score: ${score} / ${totalQuestions.length * 2}`}</h2>
 
       <button onClick={handleStartClick} className="continueButton">
         Return to Start
