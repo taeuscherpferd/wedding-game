@@ -16,7 +16,7 @@ export const QuestionResultsPage = () => {
 
   const handleContinueClick = () => {
     setlastQuestionSetScore(0);
-    if (currentQuestionSetIndex >= Object.keys(questionSets).length - 1) {
+    if (currentQuestionSetIndex >= Object.keys(questionSets).length) {
       setGamePage(GamePage.GameResults);
       return;
     }

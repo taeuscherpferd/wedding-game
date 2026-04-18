@@ -26,7 +26,7 @@ export const useApplicationStore = create<ApplicationState>((set) => ({
   advanceCurrentQuestionSet: () => {
     set((state) => {
       const totalQuestionSets = Object.keys(state.questionSets).length;
-      if (state.currentQuestionSet >= totalQuestionSets - 1) {
+      if (state.currentQuestionSet >= totalQuestionSets) {
         return { ...state, currentQuestionSet: 0 }
       }
       return { ...state, currentQuestionSet: state.currentQuestionSet + 1 }

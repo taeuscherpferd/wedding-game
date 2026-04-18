@@ -28,6 +28,22 @@ export const GamePageComponent = () => {
 
   const setGamePage = useApplicationStore((state) => state.setGamePage);
 
+  const handleOnOptionClick = (optionIndex: number) => {
+    setSelectedOptionsIndicies((prevSelectedOptionIndex) => {
+      if (prevSelectedOptionIndex.includes(optionIndex)) {
+        return prevSelectedOptionIndex.filter((index) => index !== optionIndex);
+      }
+
+      if (prevSelectedOptionIndex.length >= 2) {
+        const updatedSelections = [...prevSelectedOptionIndex];
+        updatedSelections.shift();
+        return [...updatedSelections, optionIndex];
+      }
+
+      return [...prevSelectedOptionIndex, optionIndex];
+    });
+  };
+
   const handleShowResultsClick = () => {
     const selectedOptions =
       GamePageLogic.getSelectedAnswersFromQuestionsOptions(
@@ -43,22 +59,6 @@ export const GamePageComponent = () => {
     addToScore(currentQuestionSetScore);
     advanceCurrentQuestionSet();
     setGamePage(GamePage.QuestionResults);
-  };
-
-  const handleOnOptionClick = (optionIndex: number) => {
-    setSelectedOptionsIndicies((prevSelectedOptionIndex) => {
-      if (prevSelectedOptionIndex.includes(optionIndex)) {
-        return prevSelectedOptionIndex.filter((index) => index !== optionIndex);
-      }
-
-      if (prevSelectedOptionIndex.length >= 2) {
-        const updatedSelections = [...prevSelectedOptionIndex];
-        updatedSelections.shift();
-        return [...updatedSelections, optionIndex];
-      }
-
-      return [...prevSelectedOptionIndex, optionIndex];
-    });
   };
 
   return (
